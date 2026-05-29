@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATELIER NOIR — Architectural Interior Design</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          'charcoal': '#0e0e0f',
+          'charcoal-mid': '#171718',
+          'charcoal-light': '#222224',
+          'travertine': '#f0ebe3',
+          'travertine-mid': '#e8e0d4',
+          'travertine-dark': '#d4c9b8',
+          'gold': '#c9a96e',
+          'gold-light': '#dfc08a',
+          'gold-pale': '#f5e8d0',
+          'warm-white': '#faf8f5',
+          'muted': '#8a8580',
+        },
+        fontFamily: {
+          'serif': ['Cormorant Garamond', 'Georgia', 'serif'],
+          'sans': ['Outfit', 'sans-serif'],
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: #0e0e0f;
+    color: #f0ebe3;
+    font-family: 'Outfit', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  @media (max-width: 768px) {
+    body { cursor: auto; }
+    #cursor, #cursor-ring { display: none !important; }
+  }
+
+  /* === CUSTOM CURSOR === */
+  #cursor {
+    position: fixed;
+    top: 0; left: 0;
+    width: 8px; height: 8px;
+    background: #c9a96e;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99999;
+    will-change: transform;
+    transform: translate3d(-100px, -100px, 0) translate(-50%, -50%);
+  }
+
+  #cursor-ring {
+    position: fixed;
+    top: 0; left: 0;
+    width: 36px; height: 36px;
+    border: 1px solid rgba(201, 169, 110, 0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99998;
+    will-change: transform;
+    transform: translate3d(-100px, -100px, 0) translate(-50%, -50%);
+    transition: width 0.3s ease, height 0.3s ease, border-color 0.3s ease;
+  }
+
+  #cursor-ring.hovering {
+    width: 56px; height: 56px;
+    border-color: rgba(201, 169, 110, 0.8);
+  }
+
+  /* === NOISE TEXTURE OVERLAY === */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9997;
+    opacity: 0.35;
+  }
+
+  /* === TYPOGRAPHY === */
+  .display-serif {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    letter-spacing: -0.01em;
+  }
+
+  .display-serif-italic {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+  }
+
+  /* === GOLD LINE === */
+  .gold-line {
+    width: 48px;
+    height: 1px;
+    background: linear-gradient(90deg, #c9a96e, transparent);
+  }
+
+  .gold-line-center {
+    width: 48px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #c9a96e, transparent);
+    margin: 0 auto;
+  }
+
+  /* === HERO === */
+  .hero-bg {
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 50%, rgba(201,169,110,0.05) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(201,169,110,0.04) 0%, transparent 50%),
+      linear-gradient(180deg, #0e0e0f 0%, #111113 100%);
+  }
+
+  .hero-image-container {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-image-container::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(201,169,110,0.08) 0%, transparent 50%);
+    z-index: 1;
+  }
+
+  .hero-img-placeholder {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background:
+      linear-gradient(160deg, #1a1a1c 0%, #222224 40%, #1c1c1e 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-img-placeholder::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 60px,
+        rgba(201,169,110,0.02) 60px,
+        rgba(201,169,110,0.02) 61px
+      );
+  }
+
+  /* === SECTION REVEALS === */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* === STAT CARD === */
+  .stat-card {
+    border: 1px solid rgba(201,169,110,0.15);
+    background: rgba(255,255,255,0.02);
+    backdrop-filter: blur(10px);
+    transition: border-color 0.3s ease, background 0.3s ease;
+  }
+
+  .stat-card:hover {
+    border-color: rgba(201,169,110,0.35);
+    background: rgba(201,169,110,0.04);
+  }
+
+  /* === SERVICE CARD === */
+  .service-card {
+    border: 1px solid rgba(201,169,110,0.1);
+    background: linear-gradient(160deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,169,110,0.5), transparent);
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+  }
+
+  .service-card:hover {
+    border-color: rgba(201,169,110,0.25);
+    background: linear-gradient(160deg, rgba(201,169,110,0.05) 0%, rgba(255,255,255,0.02) 100%);
+    transform: translateY(-4px);
+  }
+
+  .service-card:hover::before {
+    transform: scaleX(1);
+  }
+
+  /* === QUIZ OVERLAY === */
+  #quiz-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(10, 10, 11, 0.95);
+    backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    padding: 24px;
+  }
+
+  #quiz-overlay.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .quiz-card {
+    background: linear-gradient(160deg, #1a1a1c 0%, #161618 100%);
+    border: 1px solid rgba(201,169,110,0.2);
+    border-radius: 4px;
+    width: 100%;
+    max-width: 680px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+  }
+
+  .quiz-card::-webkit-scrollbar { width: 4px; }
+  .quiz-card::-webkit-scrollbar-track { background: transparent; }
+  .quiz-card::-webkit-scrollbar-thumb { background: rgba(201,169,110,0.3); }
+
+  /* === PROGRESS BAR === */
+  #progress-bar-fill {
+    height: 2px;
+    background: linear-gradient(90deg, #c9a96e, #dfc08a);
+    transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    border-radius: 0 2px 2px 0;
+  }
+
+  /* === SCOPE CARDS === */
+  .scope-card {
+    border: 1px solid rgba(201,169,110,0.15);
+    background: rgba(255,255,255,0.02);
+    border-radius: 4px;
+    padding: 20px;
+    cursor: none;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scope-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(201,169,110,0.08) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .scope-card:hover {
+    border-color: rgba(201,169,110,0.4);
+    transform: translateY(-2px);
+  }
+
+  .scope-card:hover::after { opacity: 1; }
+
+  .scope-card.selected {
+    border-color: #c9a96e;
+    background: rgba(201,169,110,0.08);
+  }
+
+  .scope-card.selected::after { opacity: 1; }
+
+  /* === TIER CARDS === */
+  .tier-card {
+    border: 1px solid rgba(201,169,110,0.15);
+    background: rgba(255,255,255,0.02);
+    border-radius: 4px;
+    padding: 24px;
+    cursor: none;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+
+  .tier-card:hover {
+    border-color: rgba(201,169,110,0.4);
+  }
+
+  .tier-card.selected {
+    border-color: #c9a96e;
+    background: rgba(201,169,110,0.07);
+  }
+
+  .tier-card.ultra {
+    background: linear-gradient(160deg, rgba(201,169,110,0.06) 0%, rgba(255,255,255,0.01) 100%);
+  }
+
+  /* === STEP TRANSITIONS === */
+  .quiz-step {
+    transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .quiz-step.hidden {
+    opacity: 0;
+    transform: translateX(24px);
+    pointer-events: none;
+    position: absolute;
+    width: 100%;
+  }
+
+  .quiz-step.active {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: all;
+    position: relative;
+  }
+
+  /* === INPUT FIELDS === */
+  .luxury-input {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,169,110,0.2);
+    border-radius: 2px;
+    color: #f0ebe3;
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    padding: 14px 16px;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.3s ease, background 0.3s ease;
+  }
+
+  .luxury-input:focus {
+    border-color: #c9a96e;
+    background: rgba(201,169,110,0.04);
+  }
+
+  .luxury-input::placeholder {
+    color: rgba(240,235,227,0.3);
+  }
+
+  /* === BUTTONS === */
+  .btn-primary {
+    background: linear-gradient(135deg, #c9a96e 0%, #b8945a 100%);
+    color: #0e0e0f;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 16px 40px;
+    border: none;
+    cursor: none;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .btn-primary:hover::before { opacity: 1; }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 32px rgba(201,169,110,0.3); }
+
+  .btn-outline {
+    background: transparent;
+    border: 1px solid rgba(201,169,110,0.4);
+    color: #c9a96e;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 400;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    cursor: none;
+    transition: all 0.3s ease;
+  }
+
+  .btn-outline:hover {
+    background: rgba(201,169,110,0.08);
+    border-color: #c9a96e;
+  }
+
+  /* === VALUATION COUNTER === */
+  .valuation-display {
+    background: linear-gradient(160deg, rgba(201,169,110,0.1) 0%, rgba(201,169,110,0.03) 100%);
+    border: 1px solid rgba(201,169,110,0.25);
+    border-radius: 4px;
+  }
+
+  .counter-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 300;
+    color: #c9a96e;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    letter-spacing: -0.02em;
+  }
+
+  /* === SCHEDULER === */
+  .time-slot {
+    border: 1px solid rgba(201,169,110,0.12);
+    background: rgba(255,255,255,0.02);
+    font-size: 12px;
+    color: rgba(240,235,227,0.6);
+    font-family: 'Outfit', sans-serif;
+    text-align: center;
+    padding: 8px 4px;
+    border-radius: 2px;
+    cursor: none;
+    transition: all 0.2s ease;
+  }
+
+  .time-slot.available {
+    border-color: rgba(201,169,110,0.2);
+    color: rgba(240,235,227,0.7);
+  }
+
+  .time-slot.available:hover {
+    border-color: rgba(201,169,110,0.6);
+    background: rgba(201,169,110,0.08);
+    color: #f0ebe3;
+  }
+
+  .time-slot.booked {
+    border-color: transparent;
+    background: rgba(255,255,255,0.01);
+    color: rgba(240,235,227,0.2);
+    text-decoration: line-through;
+    cursor: default;
+  }
+
+  .time-slot.selected {
+    border-color: #c9a96e;
+    background: rgba(201,169,110,0.15);
+    color: #c9a96e;
+    font-weight: 500;
+  }
+
+  /* === QUOTE / TESTIMONIAL === */
+  .testimonial-card {
+    border-left: 1px solid rgba(201,169,110,0.4);
+    padding-left: 28px;
+  }
+
+  /* === FOOTER === */
+  .footer-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,169,110,0.2), transparent);
+  }
+
+  /* === SCROLL BAR === */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: #0e0e0f; }
+  ::-webkit-scrollbar-thumb { background: rgba(201,169,110,0.3); }
+
+  /* === MARQUEE === */
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 28s linear infinite;
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* === SUCCESS STATE === */
+  #success-state {
+    display: none;
+    text-align: center;
+    padding: 48px 32px;
+  }
+
+  .checkmark-circle {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: 1px solid #c9a96e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- ===== QUIZ OVERLAY ===== -->
+<div id="quiz-overlay">
+  <div class="quiz-card">
+
+    <!-- Progress Bar -->
+    <div style="background:rgba(255,255,255,0.05); height:2px; border-radius:2px 2px 0 0; overflow:hidden;">
+      <div id="progress-bar-fill" style="width:33.3%;"></div>
+    </div>
+
+    <div style="padding: 32px 36px 28px; border-bottom: 1px solid rgba(201,169,110,0.1); display:flex; align-items:center; justify-content:space-between;">
+      <div>
+        <p style="font-size:11px; letter-spacing:0.15em; text-transform:uppercase; color:#c9a96e; font-weight:500; margin-bottom:4px;">Project Estimator</p>
+        <p class="display-serif" style="font-size:22px; color:#f0ebe3;" id="step-title">Define Your Vision</p>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span style="font-size:12px; color:rgba(240,235,227,0.4); font-family:'Outfit',sans-serif;" id="step-count">Step 1 of 3</span>
+        <button onclick="closeQuiz()" style="background:rgba(255,255,255,0.05); border:1px solid rgba(201,169,110,0.15); color:#c9a96e; width:32px; height:32px; border-radius:2px; cursor:none; display:flex; align-items:center; justify-content:center; font-size:16px; transition:background 0.2s;" onmouseenter="this.style.background='rgba(201,169,110,0.1)'" onmouseleave="this.style.background='rgba(255,255,255,0.05)'">✕</button>
+      </div>
+    </div>
+
+    <div id="steps-container" style="padding:28px 36px 32px; position:relative; overflow:hidden;">
+
+      <!-- STEP 1: Scope -->
+      <div id="step-1" class="quiz-step active">
+        <p style="font-size:14px; color:rgba(240,235,227,0.55); margin-bottom:24px; line-height:1.6;">Select the scope that best reflects your project. Each translates to a curated approach from our senior atelier team.</p>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:24px;">
+
+          <div class="scope-card" onclick="selectScope(this, 'studio', 75000, 140000)" data-scope="studio">
+            <div style="font-size:28px; margin-bottom:12px;">⬡</div>
+            <p style="font-size:13px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; color:#f0ebe3; margin-bottom:6px;">Studio / Suite</p>
+            <p style="font-size:12px; color:rgba(240,235,227,0.45); line-height:1.5;">Up to 600 sq ft — boutique apartments, home offices, curated private spaces</p>
+          </div>
+
+          <div class="scope-card" onclick="selectScope(this, 'residence', 180000, 360000)" data-scope="residence">
+            <div style="font-size:28px; margin-bottom:12px;">⬢</div>
+            <p style="font-size:13px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; color:#f0ebe3; margin-bottom:6px;">Full Residence</p>
+            <p style="font-size:12px; color:rgba(240,235,227,0.45); line-height:1.5;">600–3,000 sq ft — complete residential transformation, multiple living zones</p>
+          </div>
+
+          <div class="scope-card" onclick="selectScope(this, 'estate', 480000, 950000)" data-scope="estate">
+            <div style="font-size:28px; margin-bottom:12px;">◈</div>
+            <p style="font-size:13px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; color:#f0ebe3; margin-bottom:6px;">Estate / Villa</p>
+            <p style="font-size:12px; color:rgba(240,235,227,0.45); line-height:1.5;">3,000–8,000 sq ft — multi-story estates, signature residences, heritage properties</p>
+          </div>
+
+          <div class="scope-card" onclick="selectScope(this, 'commercial', 320000, 1200000)" data-scope="commercial">
+            <div style="font-size:28px; margin-bottom:12px;">◇</div>
+            <p style="font-size:13px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; color:#f0ebe3; margin-bottom:6px;">Commercial / Hospitality</p>
+            <p style="font-size:12px; color:rgba(240,235,227,0.45); line-height:1.5;">Hotels, private clubs, flagship retail, executive headquarters</p>
+          </div>
+
+        </div>
+
+        <div style="text-align:right;">
+          <button class="btn-primary" onclick="goToStep(2)" id="step1-next" style="opacity:0.4; pointer-events:none;" disabled>
+            Continue →
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 2: Tier -->
+      <div id="step-2" class="quiz-step hidden">
+        <p style="font-size:14px; color:rgba(240,235,227,0.55); margin-bottom:24px; line-height:1.6;">Material selection defines the sensory experience. Choose the tier that aligns with your standard of excellence.</p>
+
+        <div style="display:flex; flex-direction:column; gap:12px; margin-bottom:24px;">
+
+          <div class="tier-card" onclick="selectTier(this, 'standard', 1.0)" data-tier="standard">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+              <div>
+                <p style="font-size:11px; letter-spacing:0.15em; text-transform:uppercase; color:#c9a96e; margin-bottom:6px;">Standard</p>
+                <p style="font-size:18px; font-family:'Cormorant Garamond',serif; font-weight:300; color:#f0ebe3; margin-bottom:8px;">Refined Essentials</p>
+                <p style="font-size:12px; color:rgba(240,235,227,0.45); line-height:1.5;">European-sourced stone, bespoke joinery, curated FF&E from emerging artisan studios</p>
+              </div>
+              <div style="width:20px; height:20px; border-radius:50%; border:1px solid rgba(201,169,110,0.4); flex-shrink:0; margin-top:2px;" class="tier-radio"></div>
+            </div>
+          </div>
+
+          <div class="tier-card" onclick="selectTier(this, 'premium', 1.65)" data-tier="premium">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+              <div>
+                <p style="font-size:11px; letter-spacing:0.15em; text-transform:uppercase; color:#c9a96e; margin-bottom:6px;">Premium</p>
+                <p style="font-size:18px; font-family:'Cormorant Garamond',serif; font-weight:300; color:#f0ebe3; margin-bottom:8px;">Signature Collection</p>
+                <p style="font-size:12px; color:rgba(240,235,227,0.45); line-height:1.5;">Calacatta marble, hand-woven textiles, Poliform & B&B Italia furniture, custom lighting commissions</p>
+              </div>
+              <div style="width:20px; height:20px; border-radius:50%; border:1px solid rgba(201,169,110,0.4); flex-shrink:0; margin-top:2px;" class="tier-radio"></div>
+            </div>
+          </div>
+
+          <div class="tier-card ultra" onclick="selectTier(this, 'ultra', 2.4)" data-tier="ultra">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+              <div>
+                <p style="font-size:11px; letter-spacing:0.15em; text-transform:uppercase; color:#c9a96e; margin-bottom:6px;">Ultra-Luxury</p>
+                <p style="font-size:18px; font-family:'Cormorant Garamond',serif; font-weight:300; color:#f0ebe3; margin-bottom:8px;">Maison Atelier</p>
+                <p style="font-size:12px; color:rgba(240,235,227,0.45); line-height:1.5;">Hermès Home, Liaigre, hand-gilded ceilings, bespoke couture commissions, atelier-only sourcing</p>
+              </div>
+              <div style="width:20px; height:20px; border-radius:50%; border:1px solid rgba(201,169,110,0.4); flex-shrink:0; margin-top:2px;" class="tier-radio"></div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Valuation Display -->
+        <div class="valuation-display" style="padding:20px 24px; margin-bottom:24px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+          <div>
+            <p style="font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:rgba(201,169,110,0.7); margin-bottom:4px;">Estimated Project Valuation</p>
+            <div class="counter-value" id="valuation-display">—</div>
+          </div>
+          <p style="font-size:11px; color:rgba(240,235,227,0.3); max-width:200px; text-align:right; line-height:1.5;">Final investment confirmed in your bespoke consultation brief</p>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <button class="btn-outline" onclick="goToStep(1)">← Back</button>
+          <button class="btn-primary" onclick="goToStep(3)" id="step2-next" style="opacity:0.4; pointer-events:none;" disabled>Continue →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Contact -->
+      <div id="step-3" class="quiz-step hidden">
+        <p style="font-size:14px; color:rgba(240,235,227,0.55); margin-bottom:24px; line-height:1.6;">Your personalized valuation brief and project roadmap will be delivered within 24 hours by your dedicated design director.</p>
+
+        <!-- Final Valuation Summary -->
+        <div class="valuation-display" style="padding:16px 20px; margin-bottom:24px; text-align:center;">
+          <p style="font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:rgba(201,169,110,0.7); margin-bottom:4px;">Your Estimated Investment Range</p>
+          <div class="counter-value" id="valuation-final" style="font-size:28px;">—</div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:14px; margin-bottom:28px;">
+          <div>
+            <label style="font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:rgba(201,169,110,0.7); display:block; margin-bottom:8px;">Full Name</label>
+            <input type="text" class="luxury-input" id="contact-name" placeholder="Your name">
+          </div>
+          <div>
+            <label style="font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:rgba(201,169,110,0.7); display:block; margin-bottom:8px;">Email Address</label>
+            <input type="email" class="luxury-input" id="contact-email" placeholder="your@email.com">
+          </div>
+          <div>
+            <label style="font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:rgba(201,169,110,0.7); display:block; margin-bottom:8px;">Phone Number</label>
+            <input type="tel" class="luxury-input" id="contact-phone" placeholder="+1 (000) 000-0000">
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <button class="btn-outline" onclick="goToStep(2)">← Back</button>
+          <button class="btn-primary" onclick="submitForm()">Request My Consultation Brief →</button>
+        </div>
+
+        <p style="font-size:11px; color:rgba(240,235,227,0.25); margin-top:16px; text-align:center; line-height:1.5;">Your information is held in strict confidence. We do not share, sell, or distribute client data.</p>
+      </div>
+
+    </div>
+
+    <!-- Success State -->
+    <div id="success-state">
+      <div class="checkmark-circle">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M6 14L11.5 19.5L22 8.5" stroke="#c9a96e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <p class="display-serif-italic" style="font-size:28px; color:#f0ebe3; margin-bottom:12px;">Your Brief is Confirmed</p>
+      <p style="font-size:14px; color:rgba(240,235,227,0.5); line-height:1.7; max-width:400px; margin:0 auto 28px;">A senior member of the Atelier Noir team will reach you within 24 hours with your personalized design consultation brief.</p>
+      <button class="btn-outline" onclick="closeQuiz()">Return to Atelier</button>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ===== NAV ===== -->
+<nav style="position:fixed; top:0; left:0; right:0; z-index:100; padding:20px 48px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(201,169,110,0.06); background:rgba(14,14,15,0.85); backdrop-filter:blur(20px);">
+  <div style="display:flex; align-items:center; gap:12px;">
+    <div style="width:32px; height:32px; border:1px solid rgba(201,169,110,0.5); display:flex; align-items:center; justify-content:center;">
+      <div style="font-size:14px; color:#c9a96e;">◈</div>
+    </div>
+    <div>
+      <p style="font-family:'Cormorant Garamond',serif; font-size:16px; letter-spacing:0.15em; text-transform:uppercase; color:#f0ebe3; line-height:1; font-weight:500;">Atelier Noir</p>
+      <p style="font-size:9px; letter-spacing:0.25em; text-transform:uppercase; color:rgba(201,169,110,0.6); margin-top:1px;">Architectural Interiors</p>
+    </div>
+  </div>
+
+  <div style="display:flex; align-items:center; gap:36px;" class="hidden md:flex">
+    <a href="#services" style="font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:rgba(240,235,227,0.5); text-decoration:none; transition:color 0.2s;" onmouseenter="this.style.color='#c9a96e'" onmouseleave="this.style.color='rgba(240,235,227,0.5)'">Services</a>
+    <a href="#process" style="font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:rgba(240,235,227,0.5); text-decoration:none; transition:color 0.2s;" onmouseenter="this.style.color='#c9a96e'" onmouseleave="this.style.color='rgba(240,235,227,0.5)'">Process</a>
+    <a href="#scheduler" style="font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:rgba(240,235,227,0.5); text-decoration:none; transition:color 0.2s;" onmouseenter="this.style.color='#c9a96e'" onmouseleave="this.style.color='rgba(240,235,227,0.5)'">Schedule</a>
+    <button class="btn-primary" onclick="openQuiz()" style="padding:12px 24px; font-size:11px;">Get Estimate</button>
+  </div>
+</nav>
+
+
+<!-- ===== HERO ===== -->
+<section class="hero-bg" style="min-height:100vh; padding-top:80px; display:flex; align-items:center;">
+  <div style="max-width:1280px; margin:0 auto; padding:80px 48px; display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; width:100%;">
+
+    <!-- LEFT -->
+    <div>
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:32px;">
+        <div class="gold-line"></div>
+        <p style="font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:#c9a96e; font-weight:500;">Est. 2009 — Milano · Dubai · New York</p>
+      </div>
+
+      <h1 class="display-serif" style="font-size:clamp(52px,6vw,80px); line-height:1.05; color:#f0ebe3; margin-bottom:8px;">
+        Spaces That<br>
+        <span class="display-serif-italic" style="color:#c9a96e;">Transcend</span><br>
+        the Ordinary
+      </h1>
+
+      <p style="font-size:15px; color:rgba(240,235,227,0.5); line-height:1.8; max-width:420px; margin:24px 0 40px; font-weight:300;">
+        We architect the invisible — the emotional resonance of a room, the language of light across stone, the quiet certainty that every element belongs. For those who demand the rare.
+      </p>
+
+      <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+        <button class="btn-primary" onclick="openQuiz()">
+          Begin Your Estimate →
+        </button>
+        <a href="#scheduler" class="btn-outline" style="text-decoration:none; display:inline-block;">
+          Schedule a Consultation
+        </a>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:56px; padding-top:40px; border-top:1px solid rgba(201,169,110,0.1);">
+        <div>
+          <p class="display-serif-italic" style="font-size:36px; color:#c9a96e; line-height:1;">340+</p>
+          <p style="font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:rgba(240,235,227,0.4); margin-top:4px;">Projects Delivered</p>
+        </div>
+        <div>
+          <p class="display-serif-italic" style="font-size:36px; color:#c9a96e; line-height:1;">22</p>
+          <p style="font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:rgba(240,235,227,0.4); margin-top:4px;">Countries</p>
+        </div>
+        <div>
+          <p class="display-serif-italic" style="font-size:36px; color:#c9a96e; line-height:1;">15</p>
+          <p style="font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:rgba(240,235,227,0.4); margin-top:4px;">Industry Awards</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Image Collage -->
+    <div style="position:relative;">
+      <div class="hero-img-placeholder" style="border:1px solid rgba(201,169,110,0.1); border-radius:2px; position:relative;">
+        <!-- Abstract architectural illustration via SVG -->
+        <svg viewBox="0 0 480 580" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:100%; position:absolute; inset:0;">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#c9a96e" stop-opacity="0.12"/>
+              <stop offset="100%" stop-color="#c9a96e" stop-opacity="0.02"/>
+            </linearGradient>
+            <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f0ebe3" stop-opacity="0.06"/>
+              <stop offset="100%" stop-color="#f0ebe3" stop-opacity="0.01"/>
+            </linearGradient>
+          </defs>
+          <!-- Room outline -->
+          <rect x="80" y="60" width="320" height="420" fill="none" stroke="rgba(201,169,110,0.12)" stroke-width="1"/>
+          <!-- Floor perspective lines -->
+          <line x1="80" y1="400" x2="240" y2="480" stroke="rgba(201,169,110,0.08)" stroke-width="1"/>
+          <line x1="400" y1="400" x2="240" y2="480" stroke="rgba(201,169,110,0.08)" stroke-width="1"/>
+          <line x1="80" y1="480" x2="240" y2="480" stroke="rgba(201,169,110,0.05)" stroke-width="1"/>
+          <line x1="400" y1="480" x2="240" y2="480" stroke="rgba(201,169,110,0.05)" stroke-width="1"/>
+          <!-- Large window -->
+          <rect x="140" y="80" width="200" height="240" fill="url(#g1)" stroke="rgba(201,169,110,0.2)" stroke-width="1"/>
+          <line x1="240" y1="80" x2="240" y2="320" stroke="rgba(201,169,110,0.1)" stroke-width="0.5"/>
+          <line x1="140" y1="200" x2="340" y2="200" stroke="rgba(201,169,110,0.1)" stroke-width="0.5"/>
+          <!-- Sofa silhouette -->
+          <rect x="120" y="355" width="200" height="50" rx="4" fill="rgba(201,169,110,0.06)" stroke="rgba(201,169,110,0.15)" stroke-width="1"/>
+          <rect x="115" y="340" width="210" height="25" rx="3" fill="rgba(201,169,110,0.08)" stroke="rgba(201,169,110,0.12)" stroke-width="1"/>
+          <!-- Floor lamp -->
+          <line x1="355" y1="360" x2="355" y2="420" stroke="rgba(201,169,110,0.2)" stroke-width="1.5"/>
+          <ellipse cx="355" cy="355" rx="18" ry="10" fill="rgba(201,169,110,0.06)" stroke="rgba(201,169,110,0.25)" stroke-width="1"/>
+          <!-- Coffee table -->
+          <rect x="165" y="415" width="110" height="35" rx="2" fill="rgba(201,169,110,0.04)" stroke="rgba(201,169,110,0.1)" stroke-width="1"/>
+          <!-- Wall art -->
+          <rect x="90" y="100" width="38" height="55" fill="url(#g2)" stroke="rgba(201,169,110,0.15)" stroke-width="1"/>
+          <!-- Accent text -->
+          <text x="240" y="540" font-family="Cormorant Garamond, serif" font-size="11" fill="rgba(201,169,110,0.4)" text-anchor="middle" letter-spacing="4">ATELIER NOIR</text>
+          <!-- Light rays from window -->
+          <polygon points="140,80 340,80 340,320 140,320" fill="url(#g1)" opacity="0.5"/>
+          <!-- Geometric accent lines -->
+          <line x1="80" y1="60" x2="400" y2="60" stroke="rgba(201,169,110,0.06)" stroke-width="1"/>
+          <line x1="80" y1="480" x2="400" y2="480" stroke="rgba(201,169,110,0.06)" stroke-width="1"/>
+        </svg>
+        <div style="position:absolute; bottom:24px; left:24px; right:24px; background:rgba(14,14,15,0.8); border:1px solid rgba(201,169,110,0.15); padding:14px 18px; backdrop-filter:blur(10px);">
+          <p style="font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:#c9a96e; margin-bottom:3px;">Current Project</p>
+          <p style="font-size:14px; font-family:'Cormorant Garamond',serif; color:#f0ebe3;">Private Residence, Jumeirah Bay Island</p>
+        </div>
+      </div>
+
+      <!-- Floating stat badge -->
+      <div class="stat-card" style="position:absolute; top:-20px; right:-20px; padding:16px 20px; border-radius:4px;">
+        <p style="font-size:10px; letter-spacing:0.15em; text-transform:uppercase; color:#c9a96e; margin-bottom:4px;">Client Satisfaction</p>
+        <p class="display-serif" style="font-size:28px; color:#f0ebe3;">98.7%</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ===== MARQUEE ===== -->
+<div style="border-top:1px solid rgba(201,169,110,0.08); border-bottom:1px solid rgba(201,169,110,0.08); padding:18px 0; overflow:hidden; background:rgba(255,255,255,0.01);">
+  <div class="marquee-track">
+    <span style="font-size:11px; letter-spacing:0.3em; text-transform:uppercase; color:rgba(240,235,227,0.2); margin-right:60px;">Architectural Interiors</span>
+    <span style="color:#c9a96e; margin-right:60px; font-size:14px;">◈</span>
+    <span style="font-size:11px; letter-spacing:0.3em; text-transform:uppercase; color:rgba(240,235,227,0.2); margin-right:60px;">Custom FF&E Curation</span>
+    <span style="color:#c9a96e; margin-right:60px; font-size:14px;">◈</span>
+    <span style="font-size:11px; letter-spacing:0.3em; text-transform:uppercase; color:rgba(240,235,227,0.2); margin-right:60px;">Material Sourcing</span>
+    <span style="color:#c9a96e; margin-right:60px; font-size:14px;">◈</span>
+    <span style="font-size:11px; letter-spacing:0.3em; text-transform:uppercase; color:rgba(240,235,227,0.2); margin-right:60px;">Project Architecture</span>
+    <span style="color:#c9a96e; margin-right:60px; font-size:14px;">◈</span>
+    <span style="font-size:11px; letter-spacing:0.3em; text-transform:uppercase; color:rgba(240,235,227,0.2); margin-right:60px;">Lighting Design</span>
+    <span style="color:#c9a96e; margin-right:60px; font-size:14px;">◈</span>
+    <!-- Duplicate for seamless loop -->
+    <span style="font-size:11px; letter-spacing:0.3em; text-transform:uppercase; color:rgba(240,235,227,0.2); margin-right:60px;">Architectural Interiors</span>
+    <span style="color:#c9a96e; margin-right:60px; font-size:14px;">◈</span>
+    <span style="font-size:11px; letter-spacing:0.3em; text-transform:uppercase; color:rgba(240,235,227,0.2); margin-right:60px;">Custom FF&E Curation</span>
+    <span style="color:#c9a96e; margin-right:60px; font-size:14px;">◈</span>
+    <span style="font-size:11px; letter-spacing:0.3em; text-transform:uppercase; color:rgba(240,235,227,0.2); margin-right:60px;">Material Sourcing</span>
+    <span style="color:#c9a96e; margin-right:60px; font-size:14px;">◈</span>
+    <span style="font-size:11px; letter-spacing:0.3em; text-transform:uppercase; color:rgba(240,235,227,0.2); margin-right:60px;">Project Architecture</span>
+    <span style="color:#c9a96e; margin-right:60px; font-size:14px;">◈</span>
+    <span style="font-size:11px; letter-spacing:0.3em; text-transform:uppercase; color:rgba(240,235,227,0.2); margin-right:60px;">Lighting Design</span>
+    <span style="color:#c9a96e; margin-right:60px; font-size:14px;">◈</span>
+  </div>
+</div>
+
+
+<!-- ===== SERVICES ===== -->
+<section id="services" style="padding:120px 48px; max-width:1280px; margin:0 auto;">
+  <div class="reveal" style="margin-bottom:64px;">
+    <div style="display:flex; align-items:center; gap:16px; margin-bottom:20px;">
+      <div class="gold-line"></div>
+      <p style="font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:#c9a96e;">What We Do</p>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:end;">
+      <h2 class="display-serif" style="font-size:clamp(38px,4vw,56px); color:#f0ebe3; line-height:1.1;">A complete vocabulary<br><span class="display-serif-italic">of space</span></h2>
+      <p style="font-size:14px; color:rgba(240,235,227,0.5); line-height:1.8; max-width:440px;">From initial concept through final white-glove installation, our atelier coordinates every discipline — a singular, orchestrated experience for the discerning client.</p>
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:20px;" class="reveal">
+
+    <div class="service-card" style="padding:36px 32px;">
+      <div style="width:44px; height:44px; border:1px solid rgba(201,169,110,0.25); display:flex; align-items:center; justify-content:center; margin-bottom:28px;">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="2" width="7" height="7" stroke="#c9a96e" stroke-width="1.2"/><rect x="11" y="2" width="7" height="7" stroke="#c9a96e" stroke-width="1.2"/><rect x="2" y="11" width="7" height="7" stroke="#c9a96e" stroke-width="1.2"/><rect x="11" y="11" width="7" height="7" stroke="#c9a96e" stroke-width="1.2"/></svg>
+      </div>
+      <h3 class="display-serif" style="font-size:24px; color:#f0ebe3; margin-bottom:12px;">Spatial Architecture</h3>
+      <p style="font-size:13px; color:rgba(240,235,227,0.45); line-height:1.7;">Complete reconfiguration of architectural volume — walls, ceiling planes, aperture studies, and structural interventions for a fundamentally reimagined space.</p>
+    </div>
+
+    <div class="service-card" style="padding:36px 32px;">
+      <div style="width:44px; height:44px; border:1px solid rgba(201,169,110,0.25); display:flex; align-items:center; justify-content:center; margin-bottom:28px;">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="#c9a96e" stroke-width="1.2"/><circle cx="10" cy="10" r="3" stroke="#c9a96e" stroke-width="1.2"/><line x1="10" y1="2" x2="10" y2="5" stroke="#c9a96e" stroke-width="1.2"/><line x1="10" y1="15" x2="10" y2="18" stroke="#c9a96e" stroke-width="1.2"/><line x1="2" y1="10" x2="5" y2="10" stroke="#c9a96e" stroke-width="1.2"/><line x1="15" y1="10" x2="18" y2="10" stroke="#c9a96e" stroke-width="1.2"/></svg>
+      </div>
+      <h3 class="display-serif" style="font-size:24px; color:#f0ebe3; margin-bottom:12px;">Material Alchemy</h3>
+      <p style="font-size:13px; color:rgba(240,235,227,0.45); line-height:1.7;">Bespoke material palettes sourced globally — from Carrara quarries to Tokyo textile studios. Each selection considered against tactile, visual, and acoustic properties.</p>
+    </div>
+
+    <div class="service-card" style="padding:36px 32px;">
+      <div style="width:44px; height:44px; border:1px solid rgba(201,169,110,0.25); display:flex; align-items:center; justify-content:center; margin-bottom:28px;">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><polygon points="10,2 12.5,8 19,8 14,12 16,18 10,14 4,18 6,12 1,8 7.5,8" stroke="#c9a96e" stroke-width="1.2" fill="none"/></svg>
+      </div>
+      <h3 class="display-serif" style="font-size:24px; color:#f0ebe3; margin-bottom:12px;">Lighting Composition</h3>
+      <p style="font-size:13px; color:rgba(240,235,227,0.45); line-height:1.7;">Layered lighting architecture combining architectural, ambient, task, and accent sources — custom commissioned or curated from the world's foremost lighting ateliers.</p>
+    </div>
+
+    <div class="service-card" style="padding:36px 32px;">
+      <div style="width:44px; height:44px; border:1px solid rgba(201,169,110,0.25); display:flex; align-items:center; justify-content:center; margin-bottom:28px;">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 17L10 3L17 17" stroke="#c9a96e" stroke-width="1.2" stroke-linecap="round"/><line x1="5.5" y1="13" x2="14.5" y2="13" stroke="#c9a96e" stroke-width="1.2"/></svg>
+      </div>
+      <h3 class="display-serif" style="font-size:24px; color:#f0ebe3; margin-bottom:12px;">FF&E Direction</h3>
+      <p style="font-size:13px; color:rgba(240,235,227,0.45); line-height:1.7;">Full furniture, fixture, and equipment strategy — from investment-grade antiques and contemporary masterworks to bespoke commissions with artisan workshops.</p>
+    </div>
+
+    <div class="service-card" style="padding:36px 32px;">
+      <div style="width:44px; height:44px; border:1px solid rgba(201,169,110,0.25); display:flex; align-items:center; justify-content:center; margin-bottom:28px;">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="7" width="14" height="10" stroke="#c9a96e" stroke-width="1.2" rx="1"/><path d="M7 7V5a3 3 0 0 1 6 0v2" stroke="#c9a96e" stroke-width="1.2"/></svg>
+      </div>
+      <h3 class="display-serif" style="font-size:24px; color:#f0ebe3; margin-bottom:12px;">Project Management</h3>
+      <p style="font-size:13px; color:rgba(240,235,227,0.45); line-height:1.7;">A dedicated project director coordinates contractors, logistics, and timeline — ensuring white-glove delivery with zero stress transferred to the client.</p>
+    </div>
+
+    <div class="service-card" style="padding:36px 32px; background:linear-gradient(160deg, rgba(201,169,110,0.07) 0%, rgba(201,169,110,0.02) 100%);">
+      <div style="width:44px; height:44px; border:1px solid rgba(201,169,110,0.4); display:flex; align-items:center; justify-content:center; margin-bottom:28px;">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2C5.6 2 2 5.6 2 10s3.6 8 8 8 8-3.6 8-8-3.6-8-8-8z" stroke="#c9a96e" stroke-width="1.2"/><path d="M10 6v4l3 3" stroke="#c9a96e" stroke-width="1.2" stroke-linecap="round"/></svg>
+      </div>
+      <h3 class="display-serif" style="font-size:24px; color:#c9a96e; margin-bottom:12px; font-style:italic;">Begin Today</h3>
+      <p style="font-size:13px; color:rgba(240,235,227,0.5); line-height:1.7; margin-bottom:20px;">Your vision deserves an atelier worthy of it. Start with a no-obligation consultation and receive your bespoke project brief.</p>
+      <button class="btn-primary" onclick="openQuiz()" style="padding:12px 24px; font-size:11px;">Request Estimate →</button>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ===== PROCESS ===== -->
+<section id="process" style="padding:100px 48px; background:rgba(255,255,255,0.01); border-top:1px solid rgba(201,169,110,0.06); border-bottom:1px solid rgba(201,169,110,0.06);">
+  <div style="max-width:1280px; margin:0 auto;">
+    <div class="reveal" style="text-align:center; margin-bottom:72px;">
+      <div class="gold-line-center" style="margin-bottom:20px;"></div>
+      <h2 class="display-serif" style="font-size:clamp(36px,4vw,52px); color:#f0ebe3; margin-bottom:16px;">The Atelier Method</h2>
+      <p style="font-size:14px; color:rgba(240,235,227,0.45); max-width:500px; margin:0 auto; line-height:1.8;">A deliberate, four-chapter process designed to protect your vision and transform it into physical reality.</p>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:2px; background:rgba(201,169,110,0.08);" class="reveal">
+
+      <div style="background:#0e0e0f; padding:40px 32px;">
+        <p class="display-serif-italic" style="font-size:48px; color:rgba(201,169,110,0.2); line-height:1; margin-bottom:20px;">01</p>
+        <h3 class="display-serif" style="font-size:22px; color:#f0ebe3; margin-bottom:12px;">Discovery</h3>
+        <p style="font-size:12px; color:rgba(240,235,227,0.4); line-height:1.7;">Deep immersion sessions exploring lifestyle, sensory preferences, and the emotional narrative you wish your space to embody.</p>
+      </div>
+
+      <div style="background:#0e0e0f; padding:40px 32px;">
+        <p class="display-serif-italic" style="font-size:48px; color:rgba(201,169,110,0.2); line-height:1; margin-bottom:20px;">02</p>
+        <h3 class="display-serif" style="font-size:22px; color:#f0ebe3; margin-bottom:12px;">Concept</h3>
+        <p style="font-size:12px; color:rgba(240,235,227,0.4); line-height:1.7;">Spatial narratives, rendered moods, and material stories delivered in a bespoke concept book — the creative DNA of your project.</p>
+      </div>
+
+      <div style="background:#0e0e0f; padding:40px 32px;">
+        <p class="display-serif-italic" style="font-size:48px; color:rgba(201,169,110,0.2); line-height:1; margin-bottom:20px;">03</p>
+        <h3 class="display-serif" style="font-size:22px; color:#f0ebe3; margin-bottom:12px;">Execution</h3>
+        <p style="font-size:12px; color:rgba(240,235,227,0.4); line-height:1.7;">Atelier-managed procurement, installation choreography, and real-time reporting — precise, discreet, and exactly on brief.</p>
+      </div>
+
+      <div style="background:#0e0e0f; padding:40px 32px;">
+        <p class="display-serif-italic" style="font-size:48px; color:rgba(201,169,110,0.2); line-height:1; margin-bottom:20px;">04</p>
+        <h3 class="display-serif" style="font-size:22px; color:#f0ebe3; margin-bottom:12px;">Handover</h3>
+        <p style="font-size:12px; color:rgba(240,235,227,0.4); line-height:1.7;">White-glove reveal, care documentation, and a retained relationship for future commissions and ongoing maintenance curation.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== TESTIMONIALS ===== -->
+<section style="padding:100px 48px; max-width:1280px; margin:0 auto;">
+  <div class="reveal" style="display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;">
+    <div>
+      <div style="display:flex; align-items:center; gap:16px; margin-bottom:32px;">
+        <div class="gold-line"></div>
+        <p style="font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:#c9a96e;">Client Words</p>
+      </div>
+
+      <div class="testimonial-card" style="margin-bottom:40px;">
+        <p class="display-serif-italic" style="font-size:22px; color:#f0ebe3; line-height:1.5; margin-bottom:20px;">"Atelier Noir did not decorate our home. They gave it a soul. We walk in each evening to something we did not know we were capable of imagining."</p>
+        <p style="font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:#c9a96e;">— Isabelle V., Paris</p>
+        <p style="font-size:12px; color:rgba(240,235,227,0.35); margin-top:2px;">Haussmann Apartment — Ultra-Luxury Tier</p>
+      </div>
+
+      <div class="testimonial-card">
+        <p class="display-serif-italic" style="font-size:22px; color:#f0ebe3; line-height:1.5; margin-bottom:20px;">"The precision. The silence. The way every object seems to have arrived at its exact and only possible position. Truly, an extraordinary atelier."</p>
+        <p style="font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:#c9a96e;">— Ahmad K., Dubai</p>
+        <p style="font-size:12px; color:rgba(240,235,227,0.35); margin-top:2px;">Palm Jumeirah Villa — Estate Project</p>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+      <div class="stat-card" style="padding:28px 24px; text-align:center; border-radius:2px;">
+        <p class="display-serif-italic" style="font-size:40px; color:#c9a96e; line-height:1;">$2.4B</p>
+        <p style="font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:rgba(240,235,227,0.35); margin-top:6px;">Total Project Value</p>
+      </div>
+      <div class="stat-card" style="padding:28px 24px; text-align:center; border-radius:2px;">
+        <p class="display-serif-italic" style="font-size:40px; color:#c9a96e; line-height:1;">6–8</p>
+        <p style="font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:rgba(240,235,227,0.35); margin-top:6px;">Referrals Per Client</p>
+      </div>
+      <div class="stat-card" style="padding:28px 24px; text-align:center; border-radius:2px; grid-column:1/-1;">
+        <p class="display-serif-italic" style="font-size:40px; color:#c9a96e; line-height:1;">100%</p>
+        <p style="font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:rgba(240,235,227,0.35); margin-top:6px;">Projects Completed On-Brief</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== SCHEDULER ===== -->
+<section id="scheduler" style="padding:100px 48px; background:rgba(255,255,255,0.015); border-top:1px solid rgba(201,169,110,0.06);">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="reveal" style="text-align:center; margin-bottom:56px;">
+      <div class="gold-line-center" style="margin-bottom:20px;"></div>
+      <h2 class="display-serif" style="font-size:clamp(34px,4vw,50px); color:#f0ebe3; margin-bottom:16px;">Reserve a Consultation</h2>
+      <p style="font-size:14px; color:rgba(240,235,227,0.45); max-width:460px; margin:0 auto; line-height:1.8;">All consultations are private, by-appointment, and conducted with a senior atelier director. Select an available session below.</p>
+    </div>
+
+    <div class="reveal" style="border:1px solid rgba(201,169,110,0.15); border-radius:4px; overflow:hidden;">
+
+      <!-- Calendar Header -->
+      <div style="background:rgba(201,169,110,0.06); border-bottom:1px solid rgba(201,169,110,0.12); padding:20px 28px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+        <div>
+          <p class="display-serif" style="font-size:20px; color:#f0ebe3;" id="cal-month-label">June 2026</p>
+          <p style="font-size:12px; color:rgba(240,235,227,0.4); margin-top:2px;">Private consultation sessions — 60 minutes</p>
+        </div>
+        <div style="display:flex; align-items:center; gap:16px;">
+          <div style="display:flex; align-items:center; gap:8px; font-size:12px; color:rgba(240,235,227,0.4);">
+            <span style="display:inline-block; width:10px; height:10px; border:1px solid rgba(201,169,110,0.4); border-radius:1px;"></span> Available
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; font-size:12px; color:rgba(240,235,227,0.4);">
+            <span style="display:inline-block; width:10px; height:10px; background:rgba(201,169,110,0.15); border:1px solid #c9a96e; border-radius:1px;"></span> Selected
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; font-size:12px; color:rgba(240,235,227,0.25);">
+            <span style="display:inline-block; width:10px; height:10px; background:rgba(255,255,255,0.02); border-radius:1px;"></span> Booked
+          </div>
+        </div>
+      </div>
+
+      <!-- Day headers -->
+      <div style="display:grid; grid-template-columns:80px repeat(7,1fr); border-bottom:1px solid rgba(201,169,110,0.08);">
+        <div style="padding:12px 16px;"></div>
+        <div id="day-headers" style="display:contents;"></div>
+      </div>
+
+      <!-- Time slots grid -->
+      <div id="slots-grid" style="display:grid; grid-template-columns:80px repeat(7,1fr);"></div>
+
+      <!-- CTA after selection -->
+      <div id="slot-selected-banner" style="display:none; background:rgba(201,169,110,0.08); border-top:1px solid rgba(201,169,110,0.2); padding:20px 28px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+        <div>
+          <p style="font-size:12px; color:#c9a96e; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:4px;">Session Selected</p>
+          <p class="display-serif" style="font-size:18px; color:#f0ebe3;" id="selected-slot-label">—</p>
+        </div>
+        <button class="btn-primary" onclick="openQuiz()" style="padding:14px 28px; font-size:11px;">Confirm & Complete Booking →</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ===== CTA BAND ===== -->
+<section style="padding:100px 48px; text-align:center; background:linear-gradient(180deg, transparent 0%, rgba(201,169,110,0.04) 50%, transparent 100%);">
+  <div style="max-width:700px; margin:0 auto;" class="reveal">
+    <div class="gold-line-center" style="margin-bottom:28px;"></div>
+    <h2 class="display-serif" style="font-size:clamp(38px,5vw,62px); color:#f0ebe3; line-height:1.1; margin-bottom:20px;">
+      Your most extraordinary<br>
+      <span class="display-serif-italic" style="color:#c9a96e;">space awaits.</span>
+    </h2>
+    <p style="font-size:15px; color:rgba(240,235,227,0.45); margin-bottom:40px; line-height:1.8;">Begin with a complimentary valuation. No obligation. Absolute discretion. A senior atelier director responds personally within 24 hours.</p>
+    <button class="btn-primary" onclick="openQuiz()" style="padding:18px 56px; font-size:13px;">
+      Begin My Project Estimate →
+    </button>
+  </div>
+</section>
+
+
+<!-- ===== FOOTER ===== -->
+<footer style="border-top:1px solid rgba(201,169,110,0.08); padding:48px 48px 32px;">
+  <div style="max-width:1280px; margin:0 auto;">
+    <div style="display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:40px; margin-bottom:48px;">
+      <div>
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:20px;">
+          <div style="width:28px; height:28px; border:1px solid rgba(201,169,110,0.4); display:flex; align-items:center; justify-content:center;">
+            <div style="font-size:12px; color:#c9a96e;">◈</div>
+          </div>
+          <p style="font-family:'Cormorant Garamond',serif; font-size:15px; letter-spacing:0.15em; text-transform:uppercase; color:#f0ebe3; font-weight:500;">Atelier Noir</p>
+        </div>
+        <p style="font-size:13px; color:rgba(240,235,227,0.35); line-height:1.8; max-width:280px;">Architectural interior design for those who understand that a truly great space is never decoration — it is life, refined.</p>
+      </div>
+
+      <div>
+        <p style="font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:#c9a96e; margin-bottom:20px;">Services</p>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <a href="#" style="font-size:13px; color:rgba(240,235,227,0.4); text-decoration:none;">Residential</a>
+          <a href="#" style="font-size:13px; color:rgba(240,235,227,0.4); text-decoration:none;">Commercial</a>
+          <a href="#" style="font-size:13px; color:rgba(240,235,227,0.4); text-decoration:none;">Hospitality</a>
+          <a href="#" style="font-size:13px; color:rgba(240,235,227,0.4); text-decoration:none;">Yachts & Jets</a>
+        </div>
+      </div>
+
+      <div>
+        <p style="font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:#c9a96e; margin-bottom:20px;">Studios</p>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <span style="font-size:13px; color:rgba(240,235,227,0.4);">Milano</span>
+          <span style="font-size:13px; color:rgba(240,235,227,0.4);">Dubai</span>
+          <span style="font-size:13px; color:rgba(240,235,227,0.4);">New York</span>
+          <span style="font-size:13px; color:rgba(240,235,227,0.4);">Tokyo</span>
+        </div>
+      </div>
+
+      <div>
+        <p style="font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:#c9a96e; margin-bottom:20px;">Contact</p>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <a href="mailto:studio@ateliernoir.com" style="font-size:13px; color:rgba(240,235,227,0.4); text-decoration:none;">studio@ateliernoir.com</a>
+          <a href="tel:+97144000000" style="font-size:13px; color:rgba(240,235,227,0.4); text-decoration:none;">+971 4 400 0000</a>
+          <button class="btn-outline" onclick="openQuiz()" style="margin-top:8px; padding:10px 20px; font-size:11px; cursor:none;">Get Estimate</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-divider" style="margin-bottom:24px;"></div>
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+      <p style="font-size:11px; color:rgba(240,235,227,0.2);">© 2026 Atelier Noir. All rights reserved.</p>
+      <p style="font-size:11px; color:rgba(240,235,227,0.2);">Privacy · Terms · Accessibility</p>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+// ============================================================
+// CUSTOM CURSOR — GPU-ACCELERATED
+// ============================================================
+(function() {
+  var cursor = document.getElementById('cursor');
+  var ring = document.getElementById('cursor-ring');
+  var mouseX = -100, mouseY = -100;
+  var ringX = -100, ringY = -100;
+  var raf;
+
+  if (window.innerWidth <= 768) return;
+
+  document.addEventListener('mousemove', function(e) {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+  });
+
+  function loop() {
+    cursor.style.transform = 'translate3d(' + mouseX + 'px,' + mouseY + 'px,0) translate(-50%,-50%)';
+    ringX += (mouseX - ringX) * 0.12;
+    ringY += (mouseY - ringY) * 0.12;
+    ring.style.transform = 'translate3d(' + ringX + 'px,' + ringY + 'px,0) translate(-50%,-50%)';
+    raf = requestAnimationFrame(loop);
+  }
+  loop();
+
+  document.querySelectorAll('a, button, .scope-card, .tier-card, .time-slot, .service-card').forEach(function(el) {
+    el.addEventListener('mouseenter', function() { ring.classList.add('hovering'); });
+    el.addEventListener('mouseleave', function() { ring.classList.remove('hovering'); });
+  });
+})();
+
+
+// ============================================================
+// SCROLL REVEALS
+// ============================================================
+(function() {
+  var els = document.querySelectorAll('.reveal');
+  var io = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(function(el) { io.observe(el); });
+})();
+
+
+// ============================================================
+// QUIZ STATE
+// ============================================================
+var quizState = {
+  step: 1,
+  scope: null,
+  scopeLow: 0,
+  scopeHigh: 0,
+  tier: null,
+  tierMultiplier: 1
+};
+
+function openQuiz() {
+  document.getElementById('quiz-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeQuiz() {
+  document.getElementById('quiz-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function updateProgress() {
+  var pct = (quizState.step / 3) * 100;
+  document.getElementById('progress-bar-fill').style.width = pct + '%';
+  var titles = ['Define Your Vision', 'Material Excellence', 'Your Consultation Brief'];
+  document.getElementById('step-title').textContent = titles[quizState.step - 1];
+  document.getElementById('step-count').textContent = 'Step ' + quizState.step + ' of 3';
+}
+
+function goToStep(n) {
+  var prev = document.getElementById('step-' + quizState.step);
+  prev.classList.remove('active');
+  prev.classList.add('hidden');
+  quizState.step = n;
+  var next = document.getElementById('step-' + n);
+  next.classList.remove('hidden');
+  setTimeout(function() { next.classList.add('active'); }, 30);
+  updateProgress();
+  if (n === 3) { updateFinalValuation(); }
+}
+
+// ============================================================
+// STEP 1: SCOPE SELECTION
+// ============================================================
+function selectScope(el, scope, low, high) {
+  document.querySelectorAll('.scope-card').forEach(function(c) { c.classList.remove('selected'); });
+  el.classList.add('selected');
+  quizState.scope = scope;
+  quizState.scopeLow = low;
+  quizState.scopeHigh = high;
+  var btn = document.getElementById('step1-next');
+  btn.style.opacity = '1';
+  btn.style.pointerEvents = 'auto';
+  btn.disabled = false;
+}
+
+// ============================================================
+// STEP 2: TIER SELECTION + COUNTER
+// ============================================================
+function selectTier(el, tier, mult) {
+  document.querySelectorAll('.tier-card').forEach(function(c) {
+    c.classList.remove('selected');
+    c.querySelector('.tier-radio').style.background = 'transparent';
+    c.querySelector('.tier-radio').style.borderColor = 'rgba(201,169,110,0.4)';
+  });
+  el.classList.add('selected');
+  var radio = el.querySelector('.tier-radio');
+  radio.style.background = '#c9a96e';
+  radio.style.borderColor = '#c9a96e';
+  quizState.tier = tier;
+  quizState.tierMultiplier = mult;
+  updateValuation();
+  var btn = document.getElementById('step2-next');
+  btn.style.opacity = '1';
+  btn.style.pointerEvents = 'auto';
+  btn.disabled = false;
+}
+
+function animateCounter(el, from, to, suffix, duration) {
+  var start = null;
+  function step(ts) {
+    if (!start) start = ts;
+    var prog = Math.min((ts - start) / duration, 1);
+    var ease = 1 - Math.pow(1 - prog, 3);
+    var val = Math.round(from + (to - from) * ease);
+    el.textContent = suffix ? formatCurrency(val) : val;
+    if (prog < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+function formatCurrency(n) {
+  if (n >= 1000000) return '$' + (n / 1000000).toFixed(1) + 'M';
+  if (n >= 1000) return '$' + Math.round(n / 1000) + 'K';
+  return '$' + n;
+}
+
+function updateValuation() {
+  var low = Math.round(quizState.scopeLow * quizState.tierMultiplier);
+  var high = Math.round(quizState.scopeHigh * quizState.tierMultiplier);
+  var el = document.getElementById('valuation-display');
+  animateCounter({ textContent: '' }, 0, 0, false, 0);
+  // Animate from 0 to range display
+  var start = null;
+  var duration = 700;
+  function step(ts) {
+    if (!start) start = ts;
+    var prog = Math.min((ts - start) / duration, 1);
+    var ease = 1 - Math.pow(1 - prog, 3);
+    var curLow = Math.round(low * ease);
+    var curHigh = Math.round(high * ease);
+    el.textContent = formatCurrency(curLow) + ' – ' + formatCurrency(curHigh);
+    if (prog < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+function updateFinalValuation() {
+  var low = Math.round(quizState.scopeLow * quizState.tierMultiplier);
+  var high = Math.round(quizState.scopeHigh * quizState.tierMultiplier);
+  var el = document.getElementById('valuation-final');
+  el.textContent = formatCurrency(low) + ' – ' + formatCurrency(high);
+}
+
+// ============================================================
+// STEP 3: SUBMIT
+// ============================================================
+function submitForm() {
+  var name = document.getElementById('contact-name').value.trim();
+  var email = document.getElementById('contact-email').value.trim();
+  if (!name || !email) {
+    document.getElementById('contact-name').style.borderColor = name ? 'rgba(201,169,110,0.2)' : '#c9a96e';
+    document.getElementById('contact-email').style.borderColor = email ? 'rgba(201,169,110,0.2)' : '#c9a96e';
+    return;
+  }
+  // Show success
+  document.getElementById('steps-container').style.display = 'none';
+  document.getElementById('success-state').style.display = 'block';
+  document.getElementById('progress-bar-fill').style.width = '100%';
+  document.getElementById('step-title').textContent = 'Submission Confirmed';
+  document.getElementById('step-count').textContent = 'Complete';
+}
+
+
+// ============================================================
+// SCHEDULER
+// ============================================================
+(function() {
+  var days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  var dates = ['2', '3', '4', '5', '6', '7', '8']; // June week
+  var times = ['9:00 AM', '10:30 AM', '12:00 PM', '2:00 PM', '3:30 PM', '5:00 PM'];
+  var booked = [[0,2],[1,0],[1,3],[2,1],[3,4],[4,2],[5,0],[5,3],[6,1],[6,5],[0,4],[2,5],[3,1]];
+  var selected = null;
+
+  function isBooked(d, t) {
+    return booked.some(function(b) { return b[0] === d && b[1] === t; });
+  }
+
+  // Day headers
+  var hdr = document.getElementById('day-headers');
+  days.forEach(function(day, i) {
+    var div = document.createElement('div');
+    div.style.cssText = 'padding:12px 8px; text-align:center; border-left:1px solid rgba(201,169,110,0.06);';
+    div.innerHTML = '<p style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(240,235,227,0.35);">' + day + '</p>' +
+      '<p style="font-size:14px;font-family:\'Cormorant Garamond\',serif;color:#f0ebe3;margin-top:2px;">Jun ' + dates[i] + '</p>';
+    hdr.appendChild(div);
+  });
+
+  // Slots
+  var grid = document.getElementById('slots-grid');
+  times.forEach(function(time, ti) {
+    var timeLabel = document.createElement('div');
+    timeLabel.style.cssText = 'padding:8px 16px; display:flex; align-items:center; border-top:1px solid rgba(201,169,110,0.04);';
+    timeLabel.innerHTML = '<span style="font-size:11px;color:rgba(240,235,227,0.3);font-family:\'Outfit\',sans-serif;">' + time + '</span>';
+    grid.appendChild(timeLabel);
+
+    days.forEach(function(day, di) {
+      var cell = document.createElement('div');
+      cell.style.cssText = 'padding:6px; border-top:1px solid rgba(201,169,110,0.04); border-left:1px solid rgba(201,169,110,0.04);';
+      var slot = document.createElement('div');
+      var booked_slot = isBooked(di, ti);
+      slot.className = 'time-slot ' + (booked_slot ? 'booked' : 'available');
+      slot.textContent = booked_slot ? '—' : time.split(' ')[0];
+      if (!booked_slot) {
+        slot.addEventListener('click', function() {
+          document.querySelectorAll('.time-slot.selected').forEach(function(s) {
+            s.classList.remove('selected');
+            s.classList.add('available');
+          });
+          slot.classList.add('selected');
+          slot.classList.remove('available');
+          selected = { day: day, date: dates[di], time: time };
+          var banner = document.getElementById('slot-selected-banner');
+          banner.style.display = 'flex';
+          document.getElementById('selected-slot-label').textContent =
+            day + ', June ' + dates[di] + ' · ' + time;
+        });
+      }
+      cell.appendChild(slot);
+      grid.appendChild(cell);
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
